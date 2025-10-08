@@ -1,0 +1,1240 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entre miradas y voces interiores - Periódico Digital</title>
+    <style>
+        /* ==================== ESTILOS GENERALES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #1a1a1a;
+            --color-secondary: #2c2c2c;
+            --color-accent: #8b7355;
+            --color-text: #333;
+            --color-text-light: #666;
+            --color-bg: #f8f6f3;
+            --color-white: #ffffff;
+            --color-border: #e0ddd8;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* ==================== ENCABEZADO ==================== */
+        header {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .site-title {
+            font-size: 3rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            font-style: italic;
+        }
+
+        .site-subtitle {
+            text-align: center;
+            color: var(--color-accent);
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+        }
+
+        nav {
+            border-top: 1px solid var(--color-accent);
+            border-bottom: 1px solid var(--color-accent);
+            padding: 1rem 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-menu li a {
+            color: var(--color-white);
+            text-decoration: none;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .nav-menu li a:hover {
+            color: var(--color-accent);
+        }
+
+        /* ==================== CONTENEDOR PRINCIPAL ==================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--color-accent);
+            font-style: italic;
+        }
+
+        /* ==================== SECCIÓN DE ARTÍCULOS ==================== */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .article-card {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .article-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            margin-top: 0.5rem;
+        }
+
+        .article-author {
+            font-style: italic;
+        }
+
+        /* ==================== SECCIÓN FORO ==================== */
+        .forum-section {
+            background: var(--color-white);
+            padding: 2rem;
+            border: 1px solid var(--color-border);
+        }
+
+        .comment-form {
+            background: var(--color-bg);
+            padding: 2rem;
+            border-radius: 4px;
+            margin-bottom: 3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            background: var(--color-accent);
+            color: var(--color-white);
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            background: #6f5a43;
+        }
+
+        .comments-list {
+            margin-top: 2rem;
+        }
+
+        .comment {
+            border-bottom: 1px solid var(--color-border);
+            padding: 1.5rem 0;
+        }
+
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .comment-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--color-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .comment-info {
+            flex: 1;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            color: var(--color-primary);
+        }
+
+        .comment-date {
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+        }
+
+        .comment-text {
+            margin: 1rem 0;
+            line-height: 1.8;
+        }
+
+        .comment-actions {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn-like,
+        .btn-reply {
+            background: none;
+            border: none;
+            color: var(--color-text-light);
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .btn-like:hover,
+        .btn-reply:hover {
+            color: var(--color-accent);
+        }
+
+        .btn-like.liked {
+            color: var(--color-accent);
+        }
+
+        .reply-form {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--color-bg);
+            border-radius: 4px;
+            display: none;
+        }
+
+        .reply-form.active {
+            display: block;
+        }
+
+        .reply-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--color-border);
+            border-radius: 4px;
+            font-family: inherit;
+            margin-bottom: 0.75rem;
+        }
+
+        .btn-send-reply {
+            background: var(--color-secondary);
+            color: var(--color-white);
+            padding: 0.5rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .replies {
+            margin-left: 4rem;
+            margin-top: 1rem;
+        }
+
+        .reply {
+            padding: 1rem 0;
+            border-left: 3px solid var(--color-accent);
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+/* ==================== SECCIÓN LATIDOS DEL PRESENTE ==================== */
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .news-card {
+            background: var(--color-white);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 2rem;
+            text-decoration: none;
+            color: var(--color-text);
+            transition: all 0.3s ease;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--color-accent);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-color: var(--color-accent);
+        }
+
+        .news-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .news-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .news-title {
+            font-size: 1.4rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            transition: color 0.3s ease;
+        }
+
+        .news-card:hover .news-title {
+            color: var(--color-accent);
+        }
+
+        .news-description {
+            font-size: 0.95rem;
+            color: var(--color-text-light);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .news-link-indicator {
+            display: inline-block;
+            font-size: 0.9rem;
+            color: var(--color-accent);
+            font-weight: 600;
+            transition: transform 0.3s ease;
+        }
+
+        .news-card:hover .news-link-indicator {
+            transform: translateX(5px);
+        }
+
+        /* ==================== PIE DE PÁGINA ==================== */
+        footer {
+            background: var(--color-primary);
+            color: var(--color-white);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .footer-text {
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact {
+            margin: 2rem 0;
+        }
+
+        .footer-copyright {
+            border-top: 1px solid var(--color-secondary);
+            padding-top: 1rem;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+/* ==================== MODAL ARTÍCULO ==================== */
+        .article-image-full {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .article-card:hover .article-image-full {
+            transform: scale(1.05);
+        }
+
+        .article-content {
+            padding: 1.5rem;
+        }
+
+        .article-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-primary);
+        }
+
+        .article-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            margin-top: 0.5rem;
+        }
+
+        .article-author {
+            font-style: italic;
+        }
+
+        .article-modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .article-modal.active {
+            display: flex;
+        }
+
+        .article-modal-content {
+            max-width: 90%;
+            max-height: 90vh;
+            position: relative;
+        }
+
+        .article-modal-image {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--color-accent);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .site-title {
+                font-size: 2rem;
+            }
+
+            .nav-menu {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .articles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .replies {
+                margin-left: 2rem;
+            }
+
+            .container {
+                padding: 2rem 1rem;
+            }
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="header-content">
+            <h1 class="site-title">Entre miradas y voces interiores</h1>
+            <p class="site-subtitle">PERIODISMO DE PROFUNDIDAD</p>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#articulos">Sexualidad Histórica</a></li>
+                    <li><a href="#salud-mental">Salud Mental</a></li>
+                    <li><a href="#latidos-presente">Latidos del Presente</a></li>
+                    <li><a href="#foro">Foro</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="container">
+        <!-- SECCIÓN DE ARTÍCULOS -->
+        <section id="articulos">
+            <h2 class="section-title">Sexualidad Histórica</h2>
+            <div class="articles-grid">
+              <!-- Artículo 1 -->
+              <article class="article-card" onclick="openArticle('articulo1.png')">
+                  <img src="articulo1.png" alt="Artículo 1" class="article-image-full">
+                  <div class="article-content">
+                      <h3 class="article-title">Huellas de la sexualidad en la vida prehistorica</h3>
+                      <div class="article-meta">
+                          <span class="article-author">Por Ariana Samanez</span>
+                          <span class="article-date">18 Feb 3500 a.c</span>
+                      </div>
+                  </div>
+              </article>
+
+              <!-- Artículo 2 -->
+              <article class="article-card" onclick="openArticle('articulo2.png')">
+                  <img src="articulo2.png" alt="Artículo 2" class="article-image-full">
+                  <div class="article-content">
+                      <h3 class="article-title">La sexualidad sagrada en la cultura babilonica</h3>
+                      <div class="article-meta">
+                          <span class="article-author">Por Santiago Linares</span>
+                          <span class="article-date">23 Dic 1750 a.c</span>
+                      </div>
+                  </div>
+              </article>
+
+              <!-- Artículo 3 -->
+              <article class="article-card" onclick="openArticle('articulo3.png')">
+                  <img src="articulo3.png" alt="Artículo 3" class="article-image-full">
+                  <div class="article-content">
+                      <h3 class="article-title">Eros y sabiduria: Percepcion griega</h3>
+                      <div class="article-meta">
+                          <span class="article-author">Por Myla Flores</span>
+                          <span class="article-date">10 Oct 146 a.c</span>
+                      </div>
+                  </div>
+              </article>
+
+              <!-- Artículo 4 -->
+              <article class="article-card" onclick="openArticle('articulo4.png')">
+                  <img src="articulo4.png" alt="Artículo 4" class="article-image-full">
+                  <div class="article-content">
+                      <h3 class="article-title">Entre mandatos de Dios y deseos carnales</h3>
+                      <div class="article-meta">
+                          <span class="article-author">Por Gabriela Garazatua</span>
+                          <span class="article-date">08 Nov 1247</span>
+                      </div>
+                  </div>
+              </article>
+
+              <!-- Artículo 5 -->
+              <article class="article-card" onclick="openArticle('articulo5.png')">
+                  <img src="articulo5.png" alt="Artículo 5" class="article-image-full">
+                  <div class="article-content">
+                      <h3 class="article-title">Del altar al registro: El matrimonio civil</h3>
+                      <div class="article-meta">
+                          <span class="article-author">Por Gabriela Garazatua</span>
+                          <span class="article-date">15 Jul 1792</span>
+                      </div>
+                  </div>
+              </article>
+
+              <!-- Artículo 6 -->
+              <article class="article-card" onclick="openArticle('articulo6.png')">
+                  <img src="articulo6.png" alt="Artículo 6" class="article-image-full">
+                  <div class="article-content">
+                      <h3 class="article-title">El divorcio: Una ley revolucionaria</h3>
+                      <div class="article-meta">
+                          <span class="article-author">Por Gabriela Garazatua</span>
+                          <span class="article-date">27 Jun 1815</span>
+                      </div>
+                  </div>
+              </article>
+
+              <!-- Artículo 7 -->
+              <article class="article-card" onclick="openArticle('articulo7.png')">
+                  <img src="articulo7.png" alt="Artículo 7" class="article-image-full">
+                  <div class="article-content">
+                      <h3 class="article-title">Sexualidad en la actualidad</h3>
+                      <div class="article-meta">
+                          <span class="article-author">Por Myla Flores</span>
+                          <span class="article-date">03 Sep 2025</span>
+                      </div>
+                  </div>
+              </article>
+            </div>
+        </section>
+
+        <!-- SECCIÓN SALUD MENTAL -->
+        <section id="salud-mental">
+            <h2 class="section-title">Salud Mental</h2>
+            <div class="articles-grid">
+              <!-- Artículo Salud Mental 1 -->
+              <article class="article-card" onclick="openArticle('salud1.png')">
+                  <img src="salud1.png" alt="Salud Mental 1" class="article-image-full">
+                  <div class="article-content">
+                      <h3 class="article-title">El autocuidado emocional en tiempos modernos</h3>
+                      <div class="article-meta">
+                          <span class="article-author">Por Piero Aguilar</span>
+                          <span class="article-date">15 Sep 2025</span>
+                      </div>
+                  </div>
+              </article>
+
+              <!-- Artículo Salud Mental 2 -->
+              <article class="article-card" onclick="openArticle('salud2.png')">
+                  <img src="salud2.png" alt="Salud Mental 2" class="article-image-full">
+                  <div class="article-content">
+                      <h3 class="article-title">Ansiedad y vida cotidiana: Estrategias de manejo</h3>
+                      <div class="article-meta">
+                          <span class="article-author">Por Piero Aguilar</span>
+                          <span class="article-date">10 Sep 2025</span>
+                      </div>
+                  </div>
+              </article>
+
+              <!-- Artículo Salud Mental 3 -->
+              <article class="article-card" onclick="openArticle('salud3.png')">
+                  <img src="salud3.png" alt="Salud Mental 3" class="article-image-full">
+                  <div class="article-content">
+                      <h3 class="article-title">La importancia de la terapia psicológica</h3>
+                      <div class="article-meta">
+                          <span class="article-author">Por Alexander Baltodano</span>
+                          <span class="article-date">05 Sep 2025</span>
+                      </div>
+                  </div>
+              </article>
+
+              <!-- Artículo Salud Mental 4 -->
+              <article class="article-card" onclick="openArticle('salud4.png')">
+                  <img src="salud4.png" alt="Salud Mental 4" class="article-image-full">
+                  <div class="article-content">
+                      <h3 class="article-title">Mindfulness: Vivir el presente conscientemente</h3>
+                      <div class="article-meta">
+                          <span class="article-author">Por Alonso Garcia</span>
+                          <span class="article-date">01 Sep 2025</span>
+                      </div>
+                  </div>
+              </article>
+
+              <!-- Artículo Salud Mental 5 -->
+              <article class="article-card" onclick="openArticle('salud5.png')">
+                  <img src="salud5.png" alt="Salud Mental 5" class="article-image-full">
+                  <div class="article-content">
+                      <h3 class="article-title">Depresión: Rompiendo el estigma social</h3>
+                      <div class="article-meta">
+                          <span class="article-author">Por Santiago Linares</span>
+                          <span class="article-date">28 Ago 2025</span>
+                      </div>
+                  </div>
+              </article>
+
+              <!-- Artículo Salud Mental 6 -->
+              <article class="article-card" onclick="openArticle('salud6.png')">
+                  <img src="salud6.png" alt="Salud Mental 6" class="article-image-full">
+                  <div class="article-content">
+                      <h3 class="article-title">Equilibrio emocional: Claves para el bienestar</h3>
+                      <div class="article-meta">
+                          <span class="article-author">Por Gabriela Garazatua</span>
+                          <span class="article-date">25 Ago 2025</span>
+                      </div>
+                  </div>
+              </article>
+            </div>
+        </section>
+
+<!-- SECCIÓN LATIDOS DEL PRESENTE -->
+        <section id="latidos-presente">
+            <h2 class="section-title">Latidos del presente</h2>
+            <div class="news-grid">
+              <!-- Noticia 1 -->
+              <a href="https://sec.es/encuesta-sec-de-anticoncepcion-en-espana-2024-4/?" target="_blank" class="news-card">
+                  <div class="news-content">
+                      <h3 class="news-title">El 80% de las mujeres en España usa anticonceptivos: el récord histórico de 2024</h3>
+                      <p class="news-description">La última encuesta de la SEC revela el mayor nivel de uso de métodos anticonceptivos en la historia del país, marcando un cambio en la forma en que se vive la sexualidad.</p>
+                      <span class="news-link-indicator">Leer más →</span>
+                  </div>
+              </a>
+
+              <!-- Noticia 2 -->
+              <a href="https://www.telecinco.es/noticias/sociedad/20250226/vida-sexual-espanoles-encuesta-cis-relaciones-sexuales-espana_18_014879509.html?" target="_blank" class="news-card">
+                  <div class="news-content">
+                      <h3 class="news-title">La mitad de los españoles insatisfechos con su vida sexual, según el CIS</h3>
+                      <p class="news-description">El Centro de Investigaciones Sociológicas muestra que, pese a la libertad sexual, la satisfacción íntima sigue siendo un reto para miles de ciudadanos.</p>
+                      <span class="news-link-indicator">Leer más →</span>
+                  </div>
+              </a>
+
+              <!-- Noticia 3 -->
+              <a href="https://www.ipsos.com/es-ar/encuesta-ipsos-orgullo-2024-los-miembros-de-la-generacion-z-tienen-mas-probabilidades-de?" target="_blank" class="news-card">
+                  <div class="news-content">
+                      <h3 class="news-title">Generación Z: la más diversa y orgullosa de su sexualidad</h3>
+                      <p class="news-description">El estudio Ipsos 2024 confirma que los jóvenes Z son quienes más se identifican con la diversidad sexual y apoyan los derechos LGBT+.</p>
+                      <span class="news-link-indicator">Leer más →</span>
+                  </div>
+              </a>
+
+              <!-- Noticia 4 -->
+              <a href="https://www.unfpa.org/es/annual-report?" target="_blank" class="news-card">
+                  <div class="news-content">
+                      <h3 class="news-title">Un embarazo no intencional cada dos segundos en el mundo</h3>
+                      <p class="news-description">El informe anual de UNFPA alerta sobre cifras alarmantes de salud sexual y reproductiva, destacando desigualdades globales que aún persisten.</p>
+                      <span class="news-link-indicator">Leer más →</span>
+                  </div>
+              </a>
+
+              <!-- Noticia 5 -->
+              <a href="https://www.elsevier.es/es-revista-progresos-obstetricia-ginecologia-151-estadisticas-13076665?" target="_blank" class="news-card">
+                  <div class="news-content">
+                      <h3 class="news-title">Sexo y anticoncepción en la juventud española: entre libertad y desinformación</h3>
+                      <p class="news-description">Una investigación médica muestra que, aunque la mayoría de jóvenes inicia su vida sexual temprano, muchos aún carecen de información sólida sobre anticoncepción.</p>
+                      <span class="news-link-indicator">Leer más →</span>
+                  </div>
+              </a>
+
+              <!-- Noticia 6 -->
+              <a href="https://m.inei.gob.pe/biblioteca-virtual/boletines/estadisticas-de-genero/1/?" target="_blank" class="news-card">
+                  <div class="news-content">
+                      <h3 class="news-title">Brechas de género marcan la sexualidad en el Perú</h3>
+                      <p class="news-description">Los reportes del INEI evidencian que la desigualdad de género influye en el acceso a información sexual, la autonomía reproductiva y la toma de decisiones íntimas.</p>
+                      <span class="news-link-indicator">Leer más →</span>
+                  </div>
+              </a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN FORO -->
+        <section id="foro">
+            <h2 class="section-title">Foro de Lectores</h2>
+            <div class="forum-section">
+                <!-- FORMULARIO NUEVO COMENTARIO -->
+                <div class="comment-form">
+                    <h3>Agregar Comentario</h3>
+                    <form id="newCommentForm">
+                        <div class="form-group">
+                            <label for="userName">Nombre:</label>
+                            <input type="text" id="userName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="userComment">Comentario:</label>
+                            <textarea id="userComment" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit">Publicar Comentario</button>
+                    </form>
+                </div>
+
+                <!-- LISTA DE COMENTARIOS -->
+                <div class="comments-list" id="commentsList"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <h3 class="footer-title">Entre miradas y voces interiores</h3>
+            <p class="footer-text">Periodismo independiente y reflexivo</p>
+            <div class="footer-contact">
+                <p>Contacto: piero.aguilar2008@gmail.com</p>
+                <p>Teléfono: +51 915150109</p>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2025 Entre miradas y voces interiores. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+<!-- MODAL PARA ARTÍCULO AMPLIADO -->
+    <div class="article-modal" id="articleModal">
+        <div class="article-modal-content">
+            <button class="modal-close" onclick="closeArticle()">&times;</button>
+            <img src="" alt="Artículo ampliado" class="article-modal-image" id="modalImage">
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATOS INICIALES ====================
+        // Comentarios predefinidos
+        const initialComments = [
+            {
+                id: 1,
+                author: 'Patricia Alvarado',
+                date: '20 Sep 2025',
+                text: 'Excelente análisis sobre la sociedad contemporánea. Los artículos publicados reflejan una profundidad admirable y un compromiso con la verdad que es difícil de encontrar hoy en día.',
+                likes: 12,
+                replies: [
+                    {
+                        author: 'Ricardo Fuentes',
+                        date: '21 Sep 2025',
+                        text: 'Totalmente de acuerdo. La calidad periodística es excepcional.'
+                    }
+                ]
+            },
+            {
+                id: 2,
+                author: 'Javier Moreno',
+                date: '18 Sep 2025',
+                text: 'Me encanta este periódico digital. La calidad del contenido es excepcional y siempre encuentro perspectivas interesantes que me hacen reflexionar sobre temas importantes.',
+                likes: 8,
+                replies: []
+            },
+            {
+                id: 3,
+                author: 'Carolina Vega',
+                date: '16 Sep 2025',
+                text: 'Los artículos sobre cultura son fascinantes. Aprecio mucho el enfoque humanista que tiene esta publicación. Es refrescante encontrar contenido de calidad en medio de tanta información superficial.',
+                likes: 15,
+                replies: [
+                    {
+                        author: 'Fernando Díaz',
+                        date: '17 Sep 2025',
+                        text: 'Coincido completamente. Es un oasis en el desierto digital.'
+                    },
+                    {
+                        author: 'Lucía Hernández',
+                        date: '18 Sep 2025',
+                        text: 'El enfoque humanista es lo que más valoro de esta publicación.'
+                    }
+                ]
+            },
+            {
+                id: 4,
+                author: 'Miguel Ángel Cruz',
+                date: '14 Sep 2025',
+                text: 'Felicitaciones al equipo editorial. Cada artículo está muy bien investigado y presenta múltiples perspectivas. Es un verdadero aporte al periodismo de calidad.',
+                likes: 10,
+                replies: []
+            },
+            {
+                id: 5,
+                author: 'Valentina Rojas',
+                date: '12 Sep 2025',
+                text: 'Llevo siguiendo este periódico desde sus inicios y me alegra ver cómo ha crecido manteniendo su esencia. Los temas tratados son relevantes y la narrativa es cautivadora.',
+                likes: 20,
+                replies: []
+            },
+            {
+                id: 6,
+                author: 'Daniel Torres',
+                date: '11 Sep 2025',
+                text: 'Los artículos sobre sexualidad histórica me parecen muy educativos. Presentan información que desconocía completamente y lo hacen de manera respetuosa y académica.',
+                likes: 18,
+                replies: [
+                    {
+                        author: 'Sara Mendoza',
+                        date: '12 Sep 2025',
+                        text: 'Sí, es interesante ver cómo ha evolucionado la percepción a través del tiempo.'
+                    }
+                ]
+            },
+            {
+                id: 7,
+                author: 'Andrea Campos',
+                date: '10 Sep 2025',
+                text: 'La sección de salud mental es exactamente lo que necesitábamos. Aborda temas importantes con mucha sensibilidad y conocimiento profesional.',
+                likes: 25,
+                replies: []
+            },
+            {
+                id: 8,
+                author: 'Roberto Jiménez',
+                date: '09 Sep 2025',
+                text: 'Me gustaría ver más artículos sobre temas contemporáneos. El contenido histórico es excelente, pero sería interesante tener más análisis de actualidad.',
+                likes: 14,
+                replies: [
+                    {
+                        author: 'Gabriela Santos',
+                        date: '10 Sep 2025',
+                        text: 'Estoy de acuerdo, aunque el balance actual me parece bastante bueno.'
+                    }
+                ]
+            },
+            {
+                id: 9,
+                author: 'Martina Flores',
+                date: '08 Sep 2025',
+                text: 'El artículo sobre mindfulness me cambió la perspectiva. Comencé a practicar las técnicas sugeridas y noto una diferencia en mi día a día.',
+                likes: 22,
+                replies: []
+            },
+            {
+                id: 10,
+                author: 'Carlos Reyes',
+                date: '07 Sep 2025',
+                text: 'Felicito al equipo por crear un espacio de diálogo tan respetuoso. El foro es un lugar donde se pueden intercambiar ideas sin toxicidad.',
+                likes: 16,
+                replies: [
+                    {
+                        author: 'Elena Vargas',
+                        date: '08 Sep 2025',
+                        text: 'Totalmente. La moderación y el tono del periódico fomentan discusiones constructivas.'
+                    },
+                    {
+                        author: 'José Ramírez',
+                        date: '08 Sep 2025',
+                        text: 'Es verdad, aquí se respira un ambiente de respeto mutuo.'
+                    }
+                ]
+            },
+            {
+                id: 11,
+                author: 'Sofía Gutiérrez',
+                date: '06 Sep 2025',
+                text: 'Me encanta cómo combinan rigurosidad académica con accesibilidad. Los artículos son profundos pero no resultan densos o complicados de entender.',
+                likes: 19,
+                replies: []
+            },
+            {
+                id: 12,
+                author: 'Pablo Navarro',
+                date: '05 Sep 2025',
+                text: 'El artículo sobre la sexualidad en la antigua Grecia me pareció fascinante. Nunca había reflexionado sobre esos aspectos culturales desde esa perspectiva.',
+                likes: 11,
+                replies: []
+            }
+        ];
+
+        // Variable para almacenar comentarios
+        let comments = [...initialComments];
+        let commentIdCounter = 13;
+
+        // ==================== FUNCIONES PRINCIPALES ====================
+        
+        // Función para obtener iniciales del nombre
+        function getInitials(name) {
+            return name.split(' ').map(word => word[0]).join('').toUpperCase().slice(0, 2);
+        }
+
+        // Función para obtener fecha actual formateada
+        function getCurrentDate() {
+            const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            const now = new Date();
+            return `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+        }
+
+        // Función para renderizar un comentario
+        function renderComment(comment) {
+            const commentDiv = document.createElement('div');
+            commentDiv.className = 'comment';
+            commentDiv.dataset.commentId = comment.id;
+
+            commentDiv.innerHTML = `
+                <div class="comment-header">
+                    <div class="comment-avatar">${getInitials(comment.author)}</div>
+                    <div class="comment-info">
+                        <div class="comment-author">${comment.author}</div>
+                        <div class="comment-date">${comment.date}</div>
+                    </div>
+                </div>
+                <div class="comment-text">${comment.text}</div>
+                <div class="comment-actions">
+                    <button class="btn-like" data-comment-id="${comment.id}">
+                        ♥ <span class="like-count">${comment.likes}</span> Me gusta
+                    </button>
+                    <button class="btn-reply" data-comment-id="${comment.id}">
+                        Responder
+                    </button>
+                </div>
+                <div class="reply-form" id="replyForm${comment.id}">
+                    <input type="text" class="reply-input" placeholder="Escribe tu respuesta...">
+                    <button class="btn-send-reply" data-comment-id="${comment.id}">Enviar</button>
+                </div>
+                <div class="replies" id="replies${comment.id}"></div>
+            `;
+
+            // Renderizar respuestas si existen
+            if (comment.replies && comment.replies.length > 0) {
+                const repliesContainer = commentDiv.querySelector(`#replies${comment.id}`);
+                comment.replies.forEach(reply => {
+                    const replyDiv = document.createElement('div');
+                    replyDiv.className = 'reply';
+                    replyDiv.innerHTML = `
+                        <div class="comment-header">
+                            <div class="comment-avatar" style="width: 40px; height: 40px; font-size: 1rem;">
+                                ${getInitials(reply.author)}
+                            </div>
+                            <div class="comment-info">
+                                <div class="comment-author">${reply.author}</div>
+                                <div class="comment-date">${reply.date}</div>
+                            </div>
+                        </div>
+                        <div class="comment-text">${reply.text}</div>
+                    `;
+                    repliesContainer.appendChild(replyDiv);
+                });
+            }
+
+            return commentDiv;
+        }
+
+        // Función para renderizar todos los comentarios
+        function renderAllComments() {
+            const commentsList = document.getElementById('commentsList');
+            commentsList.innerHTML = '';
+            comments.forEach(comment => {
+                commentsList.appendChild(renderComment(comment));
+            });
+            attachEventListeners();
+        }
+
+        // Función para agregar event listeners
+        function attachEventListeners() {
+            // Botones de Like
+            document.querySelectorAll('.btn-like').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const commentId = parseInt(this.dataset.commentId);
+                    const comment = comments.find(c => c.id === commentId);
+                    
+                    if (!this.classList.contains('liked')) {
+                        comment.likes++;
+                        this.classList.add('liked');
+                    } else {
+                        comment.likes--;
+                        this.classList.remove('liked');
+                    }
+                    
+                    this.querySelector('.like-count').textContent = comment.likes;
+                });
+            });
+
+            // Botones de Responder
+            document.querySelectorAll('.btn-reply').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const commentId = this.dataset.commentId;
+                    const replyForm = document.getElementById(`replyForm${commentId}`);
+                    replyForm.classList.toggle('active');
+                });
+            });
+
+            // Botones de Enviar Respuesta
+            document.querySelectorAll('.btn-send-reply').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const commentId = parseInt(this.dataset.commentId);
+                    const replyForm = document.getElementById(`replyForm${commentId}`);
+                    const replyInput = replyForm.querySelector('.reply-input');
+                    const replyText = replyInput.value.trim();
+
+                    if (replyText) {
+                        const comment = comments.find(c => c.id === commentId);
+                        const newReply = {
+                            author: 'Usuario Anónimo',
+                            date: getCurrentDate(),
+                            text: replyText
+                        };
+
+                        if (!comment.replies) {
+                            comment.replies = [];
+                        }
+                        comment.replies.push(newReply);
+
+                        renderAllComments();
+                        replyInput.value = '';
+                    }
+                });
+            });
+        }
+
+        // ==================== FORMULARIO NUEVO COMENTARIO ====================
+        document.getElementById('newCommentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userName = document.getElementById('userName').value.trim();
+            const userComment = document.getElementById('userComment').value.trim();
+
+            if (userName && userComment) {
+                const newComment = {
+                    id: commentIdCounter++,
+                    author: userName,
+                    date: getCurrentDate(),
+                    text: userComment,
+                    likes: 0,
+                    replies: []
+                };
+
+                comments.unshift(newComment);
+                renderAllComments();
+
+                // Limpiar formulario
+                document.getElementById('userName').value = '';
+                document.getElementById('userComment').value = '';
+
+                // Scroll hacia el nuevo comentario
+                document.getElementById('commentsList').scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+
+        // ==================== NAVEGACIÓN SUAVE ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+// ==================== MODAL ARTÍCULO ====================
+        function openArticle(imageSrc) {
+            const modal = document.getElementById('articleModal');
+            const modalImage = document.getElementById('modalImage');
+            
+            // Validar formato 16:9 antes de mostrar
+            const tempImg = new Image();
+            tempImg.onload = function() {
+                const width = this.width;
+                const height = this.height;
+                const aspectRatio = width / height;
+                const expectedRatio = 16 / 9;
+                const tolerance = 0.01; // Tolerancia del 1%
+                
+                // Verificar si el aspect ratio está dentro del rango 16:9
+                if (Math.abs(aspectRatio - expectedRatio) <= tolerance) {
+                    modalImage.src = imageSrc;
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    alert(`Error: La imagen "${imageSrc}" no tiene formato 16:9.\n\nDimensiones: ${width}x${height}\nRelación: ${aspectRatio.toFixed(2)} (esperado: ${expectedRatio.toFixed(2)})\n\nPor favor, usa una imagen con formato 16:9 (ejemplo: 1920x1080, 1280x720, 3840x2160).`);
+                }
+            };
+            
+            tempImg.onerror = function() {
+                alert(`Error: No se pudo cargar la imagen "${imageSrc}".\n\nVerifica que:\n1. El archivo existe en la carpeta\n2. El nombre está escrito correctamente\n3. La extensión es .png`);
+            };
+            
+            tempImg.src = imageSrc;
+        }
+
+        function closeArticle() {
+            const modal = document.getElementById('articleModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Restaura scroll
+        }
+
+        // Cerrar modal con tecla ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeArticle();
+            }
+        });
+
+        // Cerrar modal al hacer click fuera de la imagen
+        document.getElementById('articleModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeArticle();
+            }
+        });
+
+        // ==================== INICIALIZACIÓN ====================
+        renderAllComments();
+    </script>
+</body>
+</html>
